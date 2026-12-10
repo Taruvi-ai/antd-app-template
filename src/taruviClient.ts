@@ -3,7 +3,6 @@ import { Client } from "@taruvi/sdk";
 // Validate required environment variables
 const requiredEnvVars = {
   TARUVI_SITE_URL: __TARUVI_SITE_URL__,
-  TARUVI_API_KEY: __TARUVI_API_KEY__,
   TARUVI_APP_SLUG: __TARUVI_APP_SLUG__,
 };
 
@@ -36,7 +35,6 @@ Object.entries(requiredEnvVars).forEach(([key, value]) => {
 export const taruviClient = (() => {
   try {
     return new Client({
-      apiKey: __TARUVI_API_KEY__,
       appSlug: __TARUVI_APP_SLUG__,
       apiUrl: __TARUVI_SITE_URL__,
     });

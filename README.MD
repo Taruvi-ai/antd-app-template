@@ -10,7 +10,7 @@ npm run setup        # interactive: writes .env (and MCP config) from .env.examp
 npm run dev
 ```
 
-`.env` needs `TARUVI_SITE_URL`, `TARUVI_APP_SLUG` and `TARUVI_API_KEY` (see `.env.example`). The app throws at startup if one is missing.
+`.env` needs `TARUVI_SITE_URL` and `TARUVI_APP_SLUG` (see `.env.example`). The app throws at startup if one is missing. The browser app authenticates with the signed-in user's session, so it needs no API key. `TARUVI_API_KEY` is only for `npm run deploy` and server-side scripts; never ship it to a browser.
 
 ## Scripts
 
