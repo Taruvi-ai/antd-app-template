@@ -169,7 +169,7 @@ name and `list/create/edit/show` routes + `meta`.
 **Environment (`.env`):**
 ```env
 TARUVI_SITE_URL=https://<tenant>.taruvibase.cloud
-TARUVI_API_KEY=<key>
+TARUVI_API_KEY=<key>   # deploy/server-side scripts only; not read by the browser app
 TARUVI_APP_SLUG=<app-slug>
 ```
 `src/taruviClient.ts` builds the `@taruvi/sdk` `Client` from these; all providers
