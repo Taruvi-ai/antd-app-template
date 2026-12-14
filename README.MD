@@ -5,12 +5,14 @@ A [Refine](https://refine.dev) v5 + [Ant Design](https://ant.design) starter wir
 ## Getting started
 
 ```bash
-npm install          # also fetches the Taruvi agent skills (postinstall)
-npm run setup        # interactive: writes .env (and MCP config) from .env.example
+npm install          # also fetches the frontend agent skill (postinstall)
+# One-time, for your AI agent: install the TaruviBase plugin (MCP + backend skill)
+npx plugins add Taruvi-ai/taruvibase-plugin   # Claude Code: see "For AI agents" below
+# Then ask your agent: "setup taruvibase"  → writes .env (site URL + app slug)
 npm run dev
 ```
 
-`.env` needs `TARUVI_SITE_URL`, `TARUVI_APP_SLUG` and `TARUVI_API_KEY` (see `.env.example`). The app throws at startup if one is missing.
+`.env` needs `TARUVI_SITE_URL`, `TARUVI_APP_SLUG` and `TARUVI_API_KEY` (see `.env.example`). "setup taruvibase" fills the first two; get the API key from TaruviBase Console → your app's **Settings → Connect**. The app throws at startup if one is missing.
 
 ## Scripts
 
@@ -18,7 +20,6 @@ npm run dev
 |---|---|
 | `npm run dev` | Start the dev server (browser errors are logged to `logs/frontend.ndjson`) |
 | `npm run build` | Type-check and build for production |
-| `npm run setup` | Generate `.env` from `.env.example` |
 | `npm run deploy` | Build, zip `dist/`, and upload to the Taruvi frontend workers API |
 
 ## Project layout
@@ -36,6 +37,8 @@ src/
 ```
 
 ## For AI agents
+
+Install the [TaruviBase plugin](https://github.com/Taruvi-ai/taruvibase-plugin) for your agent — it provides the Taruvi MCP server, the `taruvi-app-developer` (backend) skill and `setup taruvibase`. Claude Code: `/plugin marketplace add Taruvi-ai/taruvibase-plugin`, then `/plugin install taruvibase@taruvibase`. If you added the Taruvi MCP by hand before, remove it so tools aren't loaded twice. The frontend skill (`taruvi-refine-providers`) is fetched by `npm install`; if that was offline, run `npx skills add Taruvi-ai/taruvi-skills --skill taruvi-refine-providers`.
 
 `AGENTS.md` (all agents) and `CLAUDE.md` (Claude Code subagent flow) define the working rules: functional-app default, plan in `docs/spec.md`, Taruvi skill preflight, Zod forms, antd usage. References: `docs/antd-reference.md`, `docs/zod-reference.md`.
 
