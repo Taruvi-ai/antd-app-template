@@ -3,7 +3,6 @@ import { Client } from "@taruvi/sdk";
 // Validate required environment variables
 const requiredEnvVars = {
   TARUVI_SITE_URL: __TARUVI_SITE_URL__,
-  TARUVI_API_KEY: __TARUVI_API_KEY__,
   TARUVI_APP_SLUG: __TARUVI_APP_SLUG__,
 };
 
@@ -20,6 +19,9 @@ Object.entries(requiredEnvVars).forEach(([key, value]) => {
  * Taruvi Client instance configured with environment variables.
  * Participant-facing setup uses TARUVI_* variables injected into the client
  * build through Vite configuration.
+ * Browser session auth only (SDK default `authMode: "session"`): never pass an
+ * API key here — the SDK rejects `apiKey` mode in browsers and the key would
+ * ship in the bundle. `TARUVI_API_KEY` is for `npm run deploy` only.
  * Used for Navkit, DataProviders, and direct SDK operations.
  *
  * @example
@@ -36,7 +38,6 @@ Object.entries(requiredEnvVars).forEach(([key, value]) => {
 export const taruviClient = (() => {
   try {
     return new Client({
-      apiKey: __TARUVI_API_KEY__,
       appSlug: __TARUVI_APP_SLUG__,
       apiUrl: __TARUVI_SITE_URL__,
     });

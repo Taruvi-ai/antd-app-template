@@ -12,7 +12,7 @@ npx plugins add Taruvi-ai/taruvibase-plugin   # Claude Code: see "For AI agents"
 npm run dev
 ```
 
-`.env` needs `TARUVI_SITE_URL`, `TARUVI_APP_SLUG` and `TARUVI_API_KEY` (see `.env.example`). "setup taruvibase" fills the first two; get the API key from TaruviBase Console → your app's **Settings → Connect**. The app throws at startup if one is missing.
+The app needs `TARUVI_SITE_URL` and `TARUVI_APP_SLUG` (see `.env.example`); it throws at startup if either is missing. "setup taruvibase" fills both. `TARUVI_API_KEY` is only needed for `npm run deploy` (get it from TaruviBase Console → your app's **Settings → Connect**); it is never bundled into the browser app.
 
 ## Scripts
 

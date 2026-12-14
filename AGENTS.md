@@ -182,8 +182,10 @@ TARUVI_APP_SLUG=<app-slug>
 ```
 `src/taruviClient.ts` builds the `@taruvi/sdk` `Client` from these; all providers
 use it. Create `.env` by asking your agent to **"setup taruvibase"** (TaruviBase
-plugin), or copy `.env.example` and fill it in. `TARUVI_API_KEY` comes from
-TaruviBase Console → your app's **Settings → Connect**.
+plugin), or copy `.env.example` and fill it in. The browser app uses only
+`TARUVI_SITE_URL` + `TARUVI_APP_SLUG` (session auth). `TARUVI_API_KEY` is for
+`npm run deploy` only — never reference it in `src/`; get it from TaruviBase
+Console → your app's **Settings → Connect**.
 
 ## Deployment
 
